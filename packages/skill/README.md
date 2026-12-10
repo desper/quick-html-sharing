@@ -23,6 +23,10 @@ This wires up both the skill and the MCP server in a single step.
 curl -fsSL https://qhs.fyi/install.sh | bash
 ```
 
+## Install via Peat
+
+Peat's installer (`peat harness lean` or `full`) pulls `skills/qhs` from this repo at a pinned commit. A new version here reaches Peat installs only after Peat bumps that pin in `installer/harness-manifest.json`.
+
 ## Dogfood from this repo
 
 ```bash
@@ -37,9 +41,10 @@ Edits to `skills/qhs/SKILL.md` and `skills/qhs/scripts/qhs.mjs` show up in the n
 |---|---|
 | "share this HTML" | `qhs_share` uploads HTML, returns share URL + edit URL |
 | "update the page I shared" | `qhs_edit` replaces HTML at the same slug |
-| "delete my share" | `qhs_delete` takes the page down |
-| "did anyone see my share" | `qhs_stats` returns view count + last viewed |
+| "delete my share" | `qhs_delete` takes the page down (a share made on another machine needs an explicit confirmation) |
+| "did anyone see my share" | `qhs_stats` returns views, unique viewers, referrers, locations and the last 30 days |
 | "list my shares" | `qhs_list` reads `~/.qhs/shares.json` |
+| "undo that" / "go back to the previous version" | helper `versions` / `preview` / `restore` (last 10 versions per share) |
 
 The Node helper at `skills/qhs/scripts/qhs.mjs` does the same job standalone (Bash-friendly) and shares the same `~/.qhs/shares.json` edit-token store with the MCP server.
 
