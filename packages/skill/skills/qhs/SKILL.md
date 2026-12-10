@@ -40,6 +40,8 @@ Resolve the path on each invocation with `QHS=$(ls -1 ... | head -1)`, then call
    ```bash
    QHS=$(ls -1 ~/.claude/skills/qhs/scripts/qhs.mjs ~/.claude/skills/qhs/skills/qhs/scripts/qhs.mjs 2>/dev/null | head -1) && node "$QHS" share /tmp/qhs-<random>.html --title="<short label>"
    ```
+
+   **Never pipe this command's output through `tail` / `head` / `grep` / `jq`.** The new slug exists in exactly one place — this JSON on stdout — so anything that trims or filters it loses the share with no second source to recover from (`edit` and `delete` are unaffected: their slug is on the command line). Two ways that bites, both silent: a `grep` pattern that doesn't match prints nothing and the URL never reaches the user, and any tool reading this output downstream (e.g. an artifact indexer scanning the tool result for `{…}`) sees no JSON and drops the share. Let it print in full; read what you need from the whole object.
 3. Parse the JSON response (`{slug, shareUrl, editToken, editUrl}`).
 4. Present to the user:
    - The **shareUrl** ("send this to anyone")
